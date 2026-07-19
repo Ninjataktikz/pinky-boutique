@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piece — Pinky · House of Manpreet Kaur</title>
+  <meta name="description" content="A closer look at one of Pinky's hand-chosen pieces: fabric, craft, care and what arrives in the box.">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#171114">
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="%23171114"/><path d="M16 5 L25 16 L16 27 L7 16 Z" fill="none" stroke="%23C9A15E" stroke-width="1.6"/><circle cx="16" cy="16" r="2.4" fill="%23E9CF96"/></svg>'>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header is-scrolled">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Pinky, House of Manpreet Kaur — home">
+        <span class="brand-mark">PINKY</span>
+        <span class="brand-sub">House of Manpreet Kaur</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="collections.html" aria-current="page">Collections</a>
+        <a href="bridal.html">Bridal</a>
+        <a href="story.html">Her Story</a>
+        <a href="visit.html">Visit</a>
+      </nav>
+      <div class="header-actions">
+        <button class="wishlist-btn" aria-label="Open wishlist">
+          <svg width="17" height="16" viewBox="0 0 15 14" fill="currentColor" aria-hidden="true"><path d="M7.5 13S1 9 1 4.6C1 2.4 2.7 1 4.5 1 5.8 1 7 1.8 7.5 2.9 8 1.8 9.2 1 10.5 1 12.3 1 14 2.4 14 4.6 14 9 7.5 13 7.5 13Z"/></svg>
+          <span class="wishlist-count" aria-label="items saved">0</span>
+        </button>
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="pdp">
+    <div class="wrap">
+      <div class="pdp-grid" id="pdp"></div>
+
+      <section class="section">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Keep looking</p>
+            <h2 class="display-md">You may also love</h2>
+          </div>
+        </div>
+        <div class="product-grid" id="related"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-note" style="margin-top:0;border-top:0;padding-top:0">
+        <span>© <span data-year></span> Pinky · House of Manpreet Kaur</span>
+        <span><a href="index.html" class="link-arrow">Back to the house <span aria-hidden="true">→</span></a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="scrim"></div>
+  <aside class="drawer" aria-hidden="true" aria-label="Wishlist">
+    <div class="drawer-head">
+      <h2 class="display-sm">Your wishlist</h2>
+      <button class="drawer-close" aria-label="Close wishlist">×</button>
+    </div>
+    <div class="drawer-body"></div>
+    <div class="drawer-foot">Bring your wishlist to an appointment and everything on it will be waiting in your fitting room.</div>
+  </aside>
+
+  <script src="js/products.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      const host = document.getElementById("pdp");
+      const params = new URLSearchParams(location.search);
+      const id = params.get("piece");
+      const p = PINKY_PRODUCTS.find((x) => x.id === id) || PINKY_PRODUCTS[0];
+
+      document.title = p.name + " — Pinky · House of Manpreet Kaur";
+
+      host.innerHTML = `
+        <div class="pdp-media reveal is-in">
+          ${PinkyArt.weave({ silk: p.silk, motif: p.motif, seed: 7, label: p.name + " — woven silk study in the piece's own colours" })}
+        </div>
+        <div class="reveal is-in reveal-d1">
+          <nav class="pdp-breadcrumb" aria-label="Breadcrumb">
+            <a href="collections.html">Collections</a> · <a href="collections.html?filter=${encodeURIComponent(p.category)}">${p.category}</a>
+          </nav>
+          ${p.tag ? `<span class="card-tag" style="position:static;display:inline-block;margin-bottom:1rem">${p.tag}</span>` : ""}
+          <h1 class="display-lg">${p.name}</h1>
+          <p class="pdp-price">${pinkyMoney(p.price)}</p>
+          <p class="pdp-desc">${p.desc}</p>
+          <div class="pdp-actions">
+            <a class="btn btn--solid" href="visit.html?piece=${encodeURIComponent(p.name)}">Enquire &amp; try on</a>
+            <button class="btn" data-wish="${p.id}" data-wish-name="${p.name}">Save to wishlist</button>
+          </div>
+          <div class="pdp-details">
+            <details class="acc" open>
+              <summary>Fabric &amp; craft</summary>
+              <div class="acc-body"><p>${p.fabric}</p></div>
+            </details>
+            <details class="acc">
+              <summary>What arrives</summary>
+              <div class="acc-body"><ul>${p.includes.map((i) => `<li>${i}</li>`).join("")}</ul></div>
+            </details>
+            <details class="acc">
+              <summary>Care</summary>
+              <div class="acc-body"><p>${p.care}</p></div>
+            </details>
+            <details class="acc">
+              <summary>Fittings &amp; alterations</summary>
+              <div class="acc-body"><p>Every garment includes a complimentary fitting. Book an appointment and this piece will be waiting in your size range, ready to pin.</p></div>
+            </details>
+          </div>
+        </div>`;
+
+      const related = PINKY_PRODUCTS
+        .filter((x) => x.id !== p.id)
+        .sort((a, b) => (b.category === p.category) - (a.category === p.category))
+        .slice(0, 4);
+      renderCards(document.getElementById("related"), related);
+      // ensure the newly injected wishlist button reflects saved state
+    })();
+  </script>
+</body>
+</html>

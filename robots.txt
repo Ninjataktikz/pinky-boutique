@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ninjataktikz.github.io/pinky-boutique/sitemap.xml
