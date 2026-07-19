@@ -1,21 +1,23 @@
 /* ============================================================
    PINKY · House of Manpreet Kaur
-   Design system — Kajal / Old Gold / Rani / Ivory
+   Design system — Ivory & Rani (light)
+   Token roles kept their original names; only the values flipped
+   to a light palette. On-light overrides live at the very bottom.
    ============================================================ */
 
 :root{
-  --kajal:#171114;
-  --kajal-deep:#100B0E;
-  --sheesham:#241A21;
-  --sheesham-2:#2E2129;
-  --gold:#C9A15E;
-  --gilt:#E9CF96;
-  --gold-dim:rgba(201,161,94,.35);
-  --rani:#B84A62;
-  --rani-soft:#D0708A;
-  --ivory:#F4ECE1;
-  --ash:#C7BBB1;
-  --ash-dim:#8E8279;
+  --kajal:#F4EDE4;        /* page ground (warm ivory) */
+  --kajal-deep:#EBE1D5;   /* deeper ground: footer / band / drawer / hero base */
+  --sheesham:#FCF7F1;     /* raised surface: cards, inputs, mobile nav */
+  --sheesham-2:#FFFFFF;
+  --gold:#9C6F31;         /* antique gold — accent text on ivory */
+  --gilt:#E7CE97;         /* light gold — text over dark image scrims */
+  --gold-dim:rgba(156,111,49,.4);
+  --rani:#B23A5E;         /* the "& Rani" pink */
+  --rani-soft:#C75C79;
+  --ivory:#33232B;        /* primary text (deep plum-ink) */
+  --ash:#6B5A61;          /* secondary text */
+  --ash-dim:#9C8C91;      /* muted text */
   --display:'Marcellus',serif;
   --editorial:'Cormorant Garamond',serif;
   --body:'Jost',sans-serif;
@@ -552,3 +554,68 @@ main{position:relative}
 .mandala-spin{animation:mandalaSpin 120s linear infinite}
 @keyframes mandalaSpin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.mandala-spin{animation:none}}
+
+/* ============================================================
+   THEME · Ivory & Rani — on-light overrides
+   The palette above already flipped the tokens. These rules only
+   fix components that hard-coded dark colours or need different
+   contrast on a light ground. Chips/labels that sit over a photo
+   keep their dark treatment on purpose.
+   ============================================================ */
+::selection{color:#FFF8EF}
+.skip-link{color:#FFF8EF}
+
+/* italic display accent → rani pink (the house signature) */
+.editorial{color:var(--rani)}
+
+/* header becomes a light frosted bar once scrolled */
+.site-header.is-scrolled{
+  background:rgba(252,247,241,.88);
+  box-shadow:0 1px 0 rgba(156,111,49,.2),0 12px 34px -24px rgba(60,40,50,.35);
+}
+
+/* buttons — light text rides on gold/ink fills */
+.btn{color:var(--gold)}
+.btn:hover{color:#FFF8EF}
+.btn--solid,.btn--solid:hover{color:#FFF8EF}
+.btn--ghost{border-color:rgba(51,35,43,.24);color:var(--ivory)}
+.btn--ghost::before{background:var(--ivory)}
+.btn--ghost:hover{color:#FBF6EF}
+.link-arrow:hover{color:var(--rani)}
+
+/* airy ivory heroes */
+.hero{
+  background:
+    radial-gradient(120% 90% at 80% 8%,rgba(178,58,94,.10),transparent 55%),
+    radial-gradient(100% 80% at 10% 90%,rgba(156,111,49,.10),transparent 52%),
+    linear-gradient(165deg,#FCF8F3,#F4EDE4 46%,#F0E2DA);
+}
+.hero::after{background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.4) 50%,transparent 58%)}
+
+/* word ribbon → light band */
+.ribbon{background:rgba(252,247,241,.7)}
+
+/* collection panels always carry a photo behind a dark scrim → text stays light */
+.panel h3{color:#FCF6EE}
+.panel p{color:rgba(252,246,238,.82)}
+.panel .link-arrow{color:var(--gilt)}
+.panel:hover .link-arrow{color:#FFF}
+
+/* wishlist heart sits on a dark chip over the photo */
+.card-wish{color:#EDE4DC}
+
+/* raised white surfaces for the airy look */
+.testimonial{background:#FFFFFF;box-shadow:0 20px 46px -32px rgba(70,45,55,.5)}
+.field input,.field select,.field textarea{background:#FFFFFF}
+
+/* hovers / states that were light-on-dark */
+.footer-col a:hover{color:var(--rani)}
+.pdp-breadcrumb a:hover{color:var(--rani)}
+.drawer-close:hover{color:var(--rani)}
+.filter-btn{border-color:rgba(51,35,43,.16)}
+.filter-btn:hover{color:var(--gold)}
+.filter-btn.is-active{color:#FFF8EF}
+.form-success{color:var(--gold)}
+
+/* toast pops dark on the light site */
+.toast{background:#2E2028;color:var(--gilt);border-color:var(--gold)}

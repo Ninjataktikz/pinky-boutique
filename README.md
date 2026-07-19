@@ -70,4 +70,12 @@ GitHub Pages is static, so the form is a demonstration. The quickest real option
 
 ## Design system
 
-Colours, type, and spacing all live as CSS variables at the top of `css/main.css` (Kajal, Sheesham, Old Gold, Gilt, Rani, Ivory). Fonts are Marcellus, Cormorant Garamond, and Jost via Google Fonts. Accessibility is built in: skip link, keyboard focus styles, aria labels, and `prefers-reduced-motion` support throughout.
+The site ships in the light **Ivory & Rani** palette — a warm ivory ground, deep
+plum-ink text, antique gold, and a rani-pink accent. Colours, type, and spacing all
+live as CSS variables at the top of `css/main.css`; the token *names* are kept from the
+original dark scheme (Kajal, Sheesham, Gold, Gilt, Rani, Ivory) but their *values* are
+light, and an "on-light overrides" block at the very bottom of the file fixes the few
+components that sit over photos. To go back to the dark look, restore the original token
+values in `:root` and remove that bottom block. Fonts are Marcellus, Cormorant Garamond,
+and Jost. Accessibility is built in: skip link, keyboard focus styles, aria labels, and
+`prefers-reduced-motion` support throughout.
