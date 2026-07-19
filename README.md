@@ -43,9 +43,26 @@ All products live in one file: `js/products.js`. Each piece has a name, category
 
 To feature different pieces on the homepage, edit the four ids at the bottom of `index.html`.
 
-## Swapping in real photography later
+## Photography
 
-The site currently uses a generated "woven silk" art direction so nothing depends on photos. When real product photography exists, replace each card's art by giving the product an `image` field and swapping the `PinkyArt.weave(...)` call in `js/main.js` (`renderCards`) and `product.html` for an `<img>` tag. The layout already reserves a 3:4 frame for every piece.
+Every image slot shows a curated **placeholder photo** layered over the generated
+"woven silk" art. The photos live in `img/` (one per category: `suits.jpg`,
+`partywear.jpg`, `bridal.jpg`, `bridal2.jpg`, `jewellery.jpg`, `bangles.jpg`,
+`dupatta.jpg`, `accessories.jpg`, `gifts.jpg`, `seasonal.jpg`, `boutique.jpg`).
+If a photo ever fails to load it removes itself and the woven art shows through,
+so a visual is always present. The placeholders are free stock from Pexels
+(no attribution required) — meant to be replaced with your own shots.
+
+**To swap in real photography:**
+
+- **A whole category at once** — just overwrite the matching file in `img/`
+  (e.g. drop your bridal photo in as `img/bridal.jpg`). Keep a portrait 3:4 shape.
+- **One specific piece** — give that product an `image` field in `js/products.js`,
+  e.g. `image: "img/noor-suit.jpg"`. A product's own `image` always wins over the
+  category default. Decorative panels (homepage, bridal, story, visit) pick their
+  photo with a `data-img="<name>"` attribute in the HTML, pointing at `img/<name>.jpg`.
+
+The category → filename mapping lives at the top of `js/main.js` (`PHOTO_BY_CATEGORY`).
 
 ## Making the appointment form actually send
 

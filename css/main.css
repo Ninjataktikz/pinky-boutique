@@ -311,6 +311,9 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:400;line-height:1.12;letter-s
 .card:hover .card-media{border-color:var(--gold-dim)}
 .card-art{position:absolute;inset:0;transition:transform 1s var(--ease-slow)}
 .card:hover .card-art{transform:scale(1.06)}
+/* Themed placeholder photo layered over the woven silk; removes itself on
+   error so the woven art shows through. Swap for real photography later. */
+.photo-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:1}
 .card-tag{
   position:absolute;top:.9rem;left:.9rem;z-index:3;
   font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;

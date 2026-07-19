@@ -6,6 +6,30 @@
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const money = (n) => "$" + n.toLocaleString("en-US");
 
+  /* ---------- Photography layer ----------
+     Curated placeholder photos (in /img), themed by category, sit over the
+     woven silk art. If a photo fails to load it removes itself and the woven
+     art shows through, so a visual is guaranteed everywhere. Swap these for
+     real product photography later by giving a product an `image` field
+     (a path or URL, used as-is) — see README. */
+  const PHOTO_BY_CATEGORY = {
+    "Punjabi Suits": "suits",
+    "Party Wear": "partywear",
+    "Bridal": "bridal",
+    "Jewellery": "jewellery",
+    "Bangles": "bangles",
+    "Dupattas & Shawls": "dupatta",
+    "Accessories": "accessories",
+    "Gifts": "gifts",
+    "Seasonal": "seasonal"
+  };
+  const photoFile = (name) => `img/${name}.jpg`;
+  const photoLayer = (src, alt) =>
+    `<img class="photo-layer" src="${src}" alt="${alt || ""}" loading="lazy" onerror="this.remove()">`;
+  // Photo for a catalogue product: explicit image field wins, else themed by category.
+  const productPhoto = (p) =>
+    photoLayer(p.image || photoFile(PHOTO_BY_CATEGORY[p.category] || "suits"), p.name);
+
   /* ---------- Header: scrolled state + hide on scroll down ---------- */
   const header = $(".site-header");
   let lastY = 0;
@@ -82,6 +106,10 @@
       seed: i + 1,
       label: el.dataset.label || ""
     });
+    // Overlay a themed photo when the panel names one (data-img="suits" etc → img/suits.jpg).
+    if (el.dataset.img) {
+      el.insertAdjacentHTML("beforeend", photoLayer(photoFile(el.dataset.img), el.dataset.label || ""));
+    }
   });
   const mandalaHost = $("[data-mandala]");
   if (mandalaHost) mandalaHost.innerHTML = PinkyArt.mandala();
@@ -164,7 +192,7 @@
         return `
         <div class="drawer-item">
           <a class="thumb" href="product.html?piece=${p.id}" aria-label="${p.name}">
-            ${PinkyArt.weave({ silk: p.silk, motif: p.motif, seed: id.length })}
+            ${PinkyArt.weave({ silk: p.silk, motif: p.motif, seed: id.length })}${productPhoto(p)}
           </a>
           <div class="meta">
             <div class="name"><a href="product.html?piece=${p.id}">${p.name}</a></div>
@@ -200,7 +228,7 @@
         (p, i) => `
       <article class="card reveal${i % 4 ? " reveal-d" + (i % 4) : ""}">
         <div class="card-media">
-          <div class="card-art">${PinkyArt.weave({ silk: p.silk, motif: p.motif, seed: i + 3, label: p.name + " — woven silk study" })}</div>
+          <div class="card-art">${PinkyArt.weave({ silk: p.silk, motif: p.motif, seed: i + 3, label: p.name + " — woven silk study" })}${productPhoto(p)}</div>
           ${p.tag ? `<span class="card-tag">${p.tag}</span>` : ""}
           <button class="card-wish" data-wish="${p.id}" data-wish-name="${p.name}" aria-pressed="false" aria-label="Save ${p.name} to wishlist">
             <svg width="15" height="14" viewBox="0 0 15 14" fill="currentColor" aria-hidden="true"><path d="M7.5 13S1 9 1 4.6C1 2.4 2.7 1 4.5 1 5.8 1 7 1.8 7.5 2.9 8 1.8 9.2 1 10.5 1 12.3 1 14 2.4 14 4.6 14 9 7.5 13 7.5 13Z"/></svg>
@@ -219,6 +247,8 @@
   };
 
   window.pinkyMoney = money;
+  // Exposed so the product page (its own inline script) can reuse the photo layer.
+  window.PinkyPhoto = { forProduct: productPhoto, file: photoFile, layer: photoLayer };
   updateWishUI();
 
   /* ---------- Footer year ---------- */
